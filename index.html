@@ -20,6 +20,23 @@ main{padding:24px;max-width:1700px;width:100%;margin:auto}.page{display:none}.pa
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{height:auto;position:sticky;top:72px;z-index:40;padding:7px 9px}aside:before,aside:after{display:none}nav{display:flex;overflow:auto;gap:4px}nav button{width:auto;white-space:nowrap}nav hr{display:none}main{padding:14px}.dashboard-hero{min-height:330px;padding:25px}.hero-copy h1{font-size:34px}.stat-strip{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.cards,.grid,.quick,.resultgrid,.feature-grid,.stat-strip,.shortcuts{grid-template-columns:1fr}.span2,.span4{grid-column:span 1}.topline{flex-direction:column}.dashboard-hero{padding:22px}.hero-copy h1{font-size:30px}.cost-layout{flex-direction:column}.dashboard-hero{background-position:68% center}}
 @media(max-width:850px){header{height:62px;padding:0 12px}.brandmark{width:36px;height:36px}.brand b{font-size:12px}.brand small{display:none}.header-actions .pill:nth-child(2){display:none}.layout{display:block}aside{position:fixed;top:auto;bottom:0;left:0;right:0;height:66px;padding:5px 7px calc(5px + env(safe-area-inset-bottom));background:#06152b;z-index:60;overflow:hidden}nav{height:100%;align-items:center;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:0 0 auto;width:auto;min-width:68px;height:52px;margin:0;padding:5px 8px;text-align:center;font-size:10px}nav hr{display:none}main{padding:14px 12px calc(82px + env(safe-area-inset-bottom))}}@media(max-width:560px){.feature-grid{grid-template-columns:repeat(2,1fr)}.card{padding:13px}}
+/* Calm, mobile-first dashboard refresh */
+.dashboard-hero{display:flex;align-items:center;min-height:290px;padding:38px 42px;margin-bottom:22px;border-radius:24px;background-position:center right}
+.hero-copy{max-width:720px}.hero-kicker{letter-spacing:.4px;text-transform:none;background:#ffffff17}
+.hero-copy h1{max-width:640px;font-size:clamp(34px,4vw,52px);line-height:1.04;letter-spacing:-1.2px;text-transform:none}
+.hero-copy p{max-width:590px;font-size:16px;line-height:1.65}
+.hero-badges{gap:14px}.hero-actions{margin-top:24px}.hero-actions .btn{padding:12px 16px}
+.dashboard-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:10px 2px 12px}.dashboard-section-title h2{margin:0;font-size:19px;letter-spacing:-.3px}.dashboard-section-title p{margin:0;color:var(--muted);font-size:12px}
+.feature-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.feature-card{min-height:124px;padding:17px;text-align:left;border:1px solid var(--line);box-shadow:0 5px 18px #12254d08}
+.feature-card:hover{border-color:#b8d1ff;transform:translateY(-3px);box-shadow:0 12px 28px #12254d12}
+.feature-card .fi{width:42px;height:42px;margin-bottom:12px}
+.feature-card b{font-size:14px}.feature-card small{font-size:11px}
+.stat-strip{margin:18px 0}.dashboard-grid{grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr);gap:14px}
+.dashboard-guide{height:100%;background:linear-gradient(145deg,#fff,#f7faff)}.dashboard-guide h2{margin:0;font-size:17px}.guide-list{display:grid;gap:15px;margin-top:17px}.guide-step{display:flex;align-items:flex-start;gap:11px}.guide-step>span{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:#eaf3ff;color:#1264d8;font-weight:900}.guide-step b{display:block;font-size:12px}.guide-step small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.45}
+.shortcuts{display:none}
+@media(max-width:850px){.dashboard-hero{min-height:260px;padding:28px}.dashboard-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){main{padding:12px 12px calc(84px + env(safe-area-inset-bottom))}.dashboard-hero{min-height:0;padding:24px 20px;border-radius:20px;background-position:70% center}.hero-copy h1{font-size:32px;line-height:1.08;margin:14px 0 9px}.hero-copy p{font-size:14px;line-height:1.55}.hero-badges{gap:8px 12px}.hero-badges span{font-size:10px}.hero-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:18px}.hero-actions .btn{width:100%;min-height:46px}.dashboard-section-title{display:block;margin-top:20px}.dashboard-section-title p{margin-top:4px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature-card{min-height:130px;padding:13px;border-radius:15px}.feature-card .fi{width:38px;height:38px;margin-bottom:9px}.feature-card b{font-size:12px}.feature-card small{font-size:10px}.stat-strip{gap:8px}.stat-card{padding:11px;gap:8px}.stat-card strong{font-size:17px}.modern-card{padding:14px}.dashboard-guide{display:none}}
 </style>
 </head>
 <body>
@@ -33,32 +50,24 @@ main{padding:24px;max-width:1700px;width:100%;margin:auto}.page{display:none}.pa
 <section id="dashboard" class="page active">
 <div class="dashboard-hero">
   <div class="hero-copy">
-    <span class="hero-kicker">🏗️ Plateforme professionnelle BTP</span>
-    <h1>GESTION DES ENTREPRISES <span>BTP</span></h1>
-    <p>Un seul logiciel pour piloter vos projets de construction : <b>études, métrés, devis, calculs, ferraillage, coûts et rapports</b>.</p>
-    <div class="hero-badges"><span>Plus rapide</span><span>Plus complet</span><span>Plus professionnel</span></div>
-    <div class="hero-actions"><button class="btn primary" onclick="newProject()">＋ Nouveau projet</button><button class="btn orange" onclick="openPage('metre')">📐 Commencer un métré</button><button class="btn light" onclick="openPage('calculs')">∑ Calculer une structure</button></div>
+    <span class="hero-kicker">🏗️ Votre espace de pilotage BTP</span>
+    <h1>Vos chantiers, <span>maîtrisés</span> de bout en bout</h1>
+    <p>Registre de chantier, entrées et sorties, métrés et devis : retrouvez l’essentiel de votre activité dans un seul espace.</p>
+    <div class="hero-badges"><span>Suivi de chantier</span><span>Études et métrés</span><span>Devis et rapports</span></div>
+    <div class="hero-actions"><button class="btn primary" onclick="openPage('chantier')">🏗️ Ouvrir le registre chantier</button><button class="btn orange" onclick="newProject()">＋ Créer un projet</button></div>
   </div>
 </div>
+<div class="dashboard-section-title"><h2>Accès rapide</h2><p>Les outils utilisés au quotidien</p></div>
 <div class="feature-grid">
-  <button class="feature-card" onclick="newProject()"><span class="fi blue">⌂</span><b>Nouveau projet</b><small>Démarrer une étude</small></button>
-  <button class="feature-card" onclick="openPage('metre')"><span class="fi dark">▤</span><b>Métré & Devis</b><small>Quantités et coûts</small></button>
-  <button class="feature-card" onclick="openPage('calculs')"><span class="fi green">∑</span><b>Calculs structurels</b><small>Poutres, poteaux, dalles…</small></button>
-  <button class="feature-card" onclick="openPage('charges')"><span class="fi orange">≡</span><b>Descente de charges</b><small>A, N, DP, M, P…</small></button>
-  <button class="feature-card" onclick="openPage('ferraillage')"><span class="fi purple">⌘</span><b>Ferraillage</b><small>Propositions automatiques</small></button>
-  <button class="feature-card" onclick="printReport('client')"><span class="fi cyan">▣</span><b>Rapports PDF</b><small>Devis, métrés, notes…</small></button>
+  <button class="feature-card" onclick="openPage('chantier')"><span class="fi orange">↕</span><b>Registre chantier</b><small>Entrées, sorties et mouvements</small></button>
+  <button class="feature-card" onclick="openPage('projects')"><span class="fi blue">⌂</span><b>Mes projets</b><small>Ouvrir et suivre un projet</small></button>
+  <button class="feature-card" onclick="openPage('metre')"><span class="fi dark">▤</span><b>Métré & devis</b><small>Quantités et estimation</small></button>
+  <button class="feature-card" onclick="openPage('calculs')"><span class="fi green">∑</span><b>Études structure</b><small>Poutres, poteaux et dalles</small></button>
 </div>
 <div class="stat-strip" id="modernStats"></div>
 <div class="dashboard-grid">
   <div class="modern-card"><div class="sectionhead"><h2>📁 Projets récents</h2><button class="btn light sm" onclick="openPage('projects')">Voir tous</button></div><div class="tablewrap" style="border:0"><table class="recent-table"><thead><tr><th>#</th><th>Projet</th><th>Client</th><th>Lieu</th><th>Montant</th><th>Statut</th></tr></thead><tbody id="recentProjectsBody"></tbody></table></div></div>
-  <div class="modern-card"><div class="sectionhead"><h2>📊 Répartition des coûts</h2><span class="tag">Projet actif</span></div><div class="cost-layout"><div class="donut"></div><div class="legend"><div><span><i class="dot" style="background:#1479ff"></i>Gros œuvre</span><b>45%</b></div><div><span><i class="dot" style="background:#12b886"></i>Second œuvre</span><b>28%</b></div><div><span><i class="dot" style="background:#ff8a00"></i>Travaux divers</span><b>12%</b></div><div><span><i class="dot" style="background:#8b5cf6"></i>Frais généraux</span><b>8%</b></div><div><span><i class="dot" style="background:#ef4444"></i>Marge</span><b>7%</b></div></div></div></div>
-</div>
-<div class="shortcuts">
-  <div class="shortcut" onclick="openPage('documents')"><span>Plans & Documents</span><i>→</i></div>
-  <div class="shortcut" onclick="openPage('calculs')"><span>Calculs Poutres / Poteaux</span><i>→</i></div>
-  <div class="shortcut" onclick="openPage('ferraillage')"><span>Ferraillage</span><i>→</i></div>
-  <div class="shortcut" onclick="openPage('debours')"><span>Déboursé sec</span><i>→</i></div>
-  <div class="shortcut" onclick="openPage('divers')"><span>Suivi de chantier</span><i>→</i></div>
+  <div class="modern-card dashboard-guide"><h2>Bien démarrer</h2><div class="guide-list"><div class="guide-step"><span>1</span><div><b>Créez votre projet</b><small>Ajoutez le client, le lieu et les informations de base.</small></div></div><div class="guide-step"><span>2</span><div><b>Suivez le chantier</b><small>Notez les livraisons, sorties de stock et événements.</small></div></div><div class="guide-step"><span>3</span><div><b>Préparez vos documents</b><small>Retrouvez métrés, devis et rapports depuis le menu.</small></div></div></div></div>
 </div>
 <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Contrôle du projet</h2><span class="tag" id="dashStatus">Aucun</span></div><div id="dashProject"></div><div id="projectChecks" style="margin-top:8px"></div></div>
 </section>
