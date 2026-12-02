@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function memberPath(workspaceId, uid) {
+      return /databases/$(database)/documents/gebtp_workspaces/$(workspaceId)/members/$(uid);
+    }
+    function isMember(workspaceId) {
+      return signedIn() && exists(memberPath(workspaceId, request.auth.uid));
+    }
+    function role(workspaceId) {
+      return get(memberPath(workspaceId, request.auth.uid)).data.role;
+    }
+    function canEdit(workspaceId) {
+      return isMember(workspaceId) && role(workspaceId) in ['owner', 'admin', 'editor'];
+    }
+    function canCreateInitialState(workspaceId) {
+      return signedIn() && workspaceId == request.auth.uid
+        && getAfter(/databases/$(database)/documents/gebtp_workspaces/$(workspaceId)).data.ownerUid == request.auth.uid
+        && getAfter(memberPath(workspaceId, request.auth.uid)).data.role == 'owner';
+    }
+    function isOwner(workspaceId) {
+      return signedIn()
+        && get(/databases/$(database)/documents/gebtp_workspaces/$(workspaceId)).data.ownerUid == request.auth.uid;
+    }
+
+    match /gebtp_workspaces/{workspaceId} {
+      allow get: if isMember(workspaceId);
+      allow list: if false;
+      allow create: if signedIn() && workspaceId == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if false;
+
+      match /members/{memberUid} {
+        allow get, list: if isMember(workspaceId);
+        allow create: if (signedIn() && memberUid == request.auth.uid
+            && workspaceId == request.auth.uid && request.resource.data.role == 'owner'
+            && getAfter(/databases/$(database)/documents/gebtp_workspaces/$(workspaceId)).data.ownerUid == request.auth.uid)
+          || (isOwner(workspaceId) && request.resource.data.role in ['admin', 'editor', 'reader']);
+        allow update: if isOwner(workspaceId) && memberUid != request.auth.uid
+          && request.resource.data.role in ['admin', 'editor', 'reader'];
+        allow delete: if isOwner(workspaceId) && memberUid != request.auth.uid;
+      }
+
+      match /state/{stateId} {
+        allow get: if isMember(workspaceId);
+        allow list: if false;
+        allow create: if stateId == 'current' && (canEdit(workspaceId) || canCreateInitialState(workspaceId))
+          && request.resource.data.payload.version == 1
+          && request.resource.data.revision == 1;
+        allow update: if stateId == 'current' && canEdit(workspaceId)
+          && request.resource.data.payload.version == 1
+          && request.resource.data.revision == resource.data.revision + 1;
+        allow delete: if false;
+      }
+    }
+
+    match /gebtp_user_workspaces/{userId} {
+      allow get: if signedIn() && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if signedIn() && request.auth.uid == userId
+        && request.resource.data.workspaceId == userId
+        && getAfter(/databases/$(database)/documents/gebtp_workspaces/$(userId)).data.ownerUid == userId;
+      allow update, delete: if false;
+    }
+  }
+}
